@@ -1,0 +1,16 @@
+# build output
+build/
+.gradle/
+.kotlin/
+local.properties
+*.apk
+*.aab
+# signing: NEVER commit the keystore or its passwords
+*.jks
+*.keystore
+keystore.properties
+.env
+# IDE
+.idea/
+*.iml
+.DS_Store

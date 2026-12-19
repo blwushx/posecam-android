@@ -11,7 +11,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
-      - uses: android-actions/setup-android@v3
       - name: Restore signing keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
       - name: Build signed release APK
@@ -21,7 +20,8 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
+          # the runner image ships the Android SDK; AGP downloads the missing platform itself
+          yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
           ./gradlew assembleRelease -PversionName="${GITHUB_REF_NAME#v}" -PupdateRepo="$GITHUB_REPOSITORY"
           cp app/build/outputs/apk/release/app-release.apk "posecam-${GITHUB_REF_NAME}.apk"
           # refuse to publish an unsigned APK

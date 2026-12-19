@@ -25,7 +25,7 @@ jobs:
           ./gradlew assembleRelease -PversionName="${GITHUB_REF_NAME#v}" -PupdateRepo="$GITHUB_REPOSITORY"
           cp app/build/outputs/apk/release/app-release.apk "posecam-${GITHUB_REF_NAME}.apk"
           # refuse to publish an unsigned APK
-          "$ANDROID_HOME"/build-tools/*/apksigner verify "posecam-${GITHUB_REF_NAME}.apk"
+          "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify "posecam-${GITHUB_REF_NAME}.apk"
       - name: Publish GitHub release
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release create "$GITHUB_REF_NAME" "posecam-${GITHUB_REF_NAME}.apk" --generate-notes --title "PoseCam $GITHUB_REF_NAME"

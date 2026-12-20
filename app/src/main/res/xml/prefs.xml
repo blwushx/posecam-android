@@ -4,6 +4,10 @@
         <EditTextPreference android:key="ip" android:title="PC IP address" android:defaultValue="" app:useSimpleSummaryProvider="true" />
         <EditTextPreference android:key="port" android:title="UDP port" android:defaultValue="7777" app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
+    <PreferenceCategory android:title="Phone">
+        <ListPreference android:key="orientation" android:title="Phone orientation" android:defaultValue="portrait"
+            android:entries="@array/orientation_names" android:entryValues="@array/orientation_values" app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
     <PreferenceCategory android:title="Tracking">
         <SeekBarPreference android:key="smoothing" android:title="Smoothing" android:summary="0 = raw, 90 = very smooth (adds lag)" android:max="90" android:defaultValue="30" app:showSeekBarValue="true" />
         <SeekBarPreference android:key="sensitivity" android:title="Depth sensitivity (%)" android:summary="Scales forward/back movement, the weakest axis for a single camera" android:max="200" android:defaultValue="100" app:min="25" app:showSeekBarValue="true" />

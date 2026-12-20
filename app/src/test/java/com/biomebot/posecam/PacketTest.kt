@@ -14,6 +14,21 @@ class PacketTest {
         for (f in lm) assertEquals(f, bb.float, 0f)
     }
 
+    @Test fun gyroTail() {
+        val b = PosePacket.encode(7, 1234L, FloatArray(33 * 4), 0.5f, -0.25f)
+        assertEquals(552, b.size)
+        val bb = ByteBuffer.wrap(b, 544, 8)
+        assertEquals(0.5f, bb.float, 0f); assertEquals(-0.25f, bb.float, 0f)
+    }
+
+    @Test fun hipTail() {
+        val b = PosePacket.encode(7, 1234L, FloatArray(33 * 4), hip = floatArrayOf(0.5f, 0.6f, 0.2f))
+        assertEquals(564, b.size)
+        val bb = ByteBuffer.wrap(b, 544, 20)
+        assert(bb.float.isNaN()); assert(bb.float.isNaN())
+        assertEquals(0.5f, bb.float, 0f); assertEquals(0.6f, bb.float, 0f); assertEquals(0.2f, bb.float, 0f)
+    }
+
     @Test fun mirrorSwapsSidesAndFlipsX() {
         val raw = FloatArray(33 * 4)
         raw[11 * 4] = 0.2f; raw[11 * 4 + 3] = 1f   // left shoulder

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="orientation_names"><item>Vertical (portrait)</item><item>Horizontal (landscape): wider, more room to move sideways</item></string-array>
+    <string-array name="orientation_values"><item>portrait</item><item>landscape</item></string-array>
+</resources>

@@ -14,8 +14,8 @@ class UdpSender(private val host: String, private val port: Int) {
     @Volatile var sent = 0; private set
     @Volatile var error: String? = null; private set
 
-    fun send(lm: FloatArray) {
-        val data = PosePacket.encode(seq++, System.currentTimeMillis(), lm)
+    fun send(lm: FloatArray, yaw: Float = Float.NaN, pitch: Float = Float.NaN, hip: FloatArray? = null) {
+        val data = PosePacket.encode(seq++, System.currentTimeMillis(), lm, yaw, pitch, hip)
         exec.execute {
             try {
                 val s = socket ?: DatagramSocket().also { socket = it }
